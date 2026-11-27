@@ -5,6 +5,8 @@ struct Point {
     Point(T _x, T _y) : x(_x), y(_y) {};
     Point(const Point& o) : x(o.x), y(o.y) {};
     Point(const Point&& o) : x(o.x), y(o.y) {};
+    Point& operator=(const Point&) = default;
+    Point& operator=(Point&&) = default;
     Point operator+ (const Point& rhs) const {
         return Point(x + rhs.x, y + rhs.y);
     }

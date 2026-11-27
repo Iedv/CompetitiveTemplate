@@ -236,9 +236,9 @@ public:
             push_down(p, r - l + 1);
         }
         long long mid = (l + r) >> 1;
-        long long res = last(p << 1, mid + 1, r, nl, nr, f);
+        long long res = last(p << 1 | 1, mid + 1, r, nl, nr, f);
         if (res == -1) {
-            res = last(p << 1 | 1, l, mid, nl, nr, f);
+            res = last(p << 1, l, mid, nl, nr, f);
         }
         return res;
     }

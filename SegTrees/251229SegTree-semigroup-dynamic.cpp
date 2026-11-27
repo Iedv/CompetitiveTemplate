@@ -156,9 +156,9 @@ class SegTree {
             return (f(ds[p]) ? std::min(r, nr) : -1);
         }
         long long mid = (l + r) >> 1;
-        long long res = last(ls[p], mid + 1, r, nl, nr, f);
+        long long res = last(rs[p], mid + 1, r, nl, nr, f);
         if (res == -1) {
-            res = last(rs[p], l, mid, nl, nr, f);
+            res = last(ls[p], l, mid, nl, nr, f);
         }
         return res;
     }

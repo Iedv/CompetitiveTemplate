@@ -196,14 +196,15 @@ class SegTree {
         if (l > nr || r < nl) {
             return -1;
         }
+        if (!p) {
+            long long lo = std::max(l, nl), hi = std::min(r, nr);
+            return (f(policy.init(lo, hi)) ? lo : -1);
+        }
         if (nl <= l && r <= nr && !f(ds[p])) {
             return -1;
         }
         if (l == r) {
             return l;
-        }
-        if (!p) {
-            return (f(ds[p]) ? std::max(l, nl) : -1);
         }
         if (tag[p] != id) {
             push_down(p, l, r);
@@ -227,22 +228,23 @@ class SegTree {
         if (l > nr || r < nl) {
             return -1;
         }
+        if (!p) {
+            long long lo = std::max(l, nl), hi = std::min(r, nr);
+            return (f(policy.init(lo, hi)) ? hi : -1);
+        }
         if (nl <= l && r <= nr && !f(ds[p])) {
             return -1;
         }
         if (l == r) {
             return l;
         }
-        if (!p) {
-            return (f(ds[p]) ? std::min(r, nr) : -1);
-        }
         if (tag[p] != id) {
             push_down(p, l, r);
         }
         long long mid = (l + r) >> 1;
-        long long res = last(ls[p], mid + 1, r, nl, nr, f);
+        long long res = last(rs[p], mid + 1, r, nl, nr, f);
         if (res == -1) {
-            res = last(rs[p], l, mid, nl, nr, f);
+            res = last(ls[p], l, mid, nl, nr, f);
         }
         return res;
     }

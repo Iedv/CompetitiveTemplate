@@ -47,7 +47,7 @@ private:
         if (now_n < pre_f.size()) {
             return pre_f[now_n];
         }
-        T k = get_mem(now_n);
+        T& k = get_mem(now_n);
         if (k != -1) {
             return k;
         }
