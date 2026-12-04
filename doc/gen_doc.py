@@ -40,6 +40,7 @@ SECTIONS = [
     ("数据结构", ["BST", "DLX"]),
     ("图论", ["Graph", "TreeDecomposition", "VirtualTree", "Flow"]),
     ("字符串", ["String"]),
+    ("线性代数", ["LinearAlgebra"]),
     ("数论", ["NumberTheory", "Integral", "library"]),
     ("DP 优化", ["DP"]),
     ("计算几何", ["Geometry"]),
